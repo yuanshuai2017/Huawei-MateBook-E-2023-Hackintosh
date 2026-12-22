@@ -13,7 +13,7 @@
 | 项目 | 规格 / 版本 |
 |---|---|
 | **整机机型** | Huawei MateBook E 2023（`DRR-WXX`，SSID `1EC9:3E65`） |
-| **处理器 / 核显** | Intel Core i7-1260U（Alder Lake-U，2P+8E）· Intel Iris Xe（`8086:46AA`，96 EU） |
+| **处理器 / 内存 / 核显** | Intel Core i7-1260U（Alder Lake-U，2P+8E）· 16 GB 5200 MHz · Intel Iris Xe（`8086:46AA`，96 EU） |
 | **系统与引导** | macOS 26.7.1 Tahoe（`Build 25G241`）· OpenCore `1.0.8`（默认纯 OpenCore）· SMBIOS `MacBookPro16,2` |
 | **驱动版本** | `WhateverXe` `0.8.7`（`Stage2-v3-AB2r46-S0ixP1`）+ `AMFIAnchor` `0.1.2` · `MateBookE2023Fix` `1.8.6` · `MbeSmcSensors` `0.2.2` · `MbeHotkeys` `0.3.1` · `MbeIshSensor` `0.2.2` · `MbeIpu6Cam` `0.5.0` · `MbeGxfp5130` `0.1.1` · `OpenUSB4` `0.8.0` · `S0ixStandby` `0.10.14` · `AppleALC` `1.9.9-mbe23` + `SimpleHDA` `1.0.0` + `OhMyDSP` `0.3.3-adl` · `ForbiddenItlwm` `0.7.0-beta.4` + `BTLEAdvFixup` `0.9.13` |
 
@@ -32,6 +32,28 @@
 | **磁吸键盘、触控板与触控屏** | 原装磁吸键盘（`12d1:10b8 IF2`）· OLED 触屏（`IF0`） | ✅ `MateBookE2023Fix v1.8.6` + `VoodooInput`（零 `VoodooI2C`）：防挂死、S0ix 睡醒 `HS02` 恢复、1–5 指原生手势、顶排功能键（`F3`/语音/`F7`/`F8`/`F11`）；触屏双路混合引擎（iPad 单指惯性滚动、停顿/轻点拖拽、650 ms 长按右键、2–5 指手势、四向旋转同步） |
 | **传感器、侧边按键与助手** | Intel ISH（`8086:51FC`）· 侧边音量/电源键 | ✅ `MbeIshSensor v0.2.2`（静置 `~1.3 IRQs/s`）：VirtualSMC 原生自动亮度 + 四向重力自动旋转；`MbeHotkeys v0.3.1`：物理音量±、电源键短按一键 S0ix 睡眠 / 长按关机菜单、`F9` Wi-Fi / `F10` 聚焦；配菜单栏 [`tools/MateBookSensors/`](tools/MateBookSensors/) |
 | **Wi-Fi 与蓝牙** | Intel AX201（`8086:51F0`）· BT 5.2（`8087:0026`） | ✅ `ForbiddenItlwm` + `BTLEAdvFixup` + `IntelBluetoothFirmware` + `BlueToolFixup`：原生 macOS Wi-Fi 菜单、经典蓝牙音频与 BLE 键鼠配对正常 |
+
+<details>
+<summary>📸 <b>查看实机截图（关于本机 / 2.5K HiDPI / 雷雳4 / 菜单栏助手 / 指纹认证 / 竖屏旋转）</b></summary>
+<br>
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/01-about-this-mac.jpg" width="420" alt="关于本机"/><br><sub>关于本机（i7-1260U / Iris Xe / Tahoe 26.7.1）</sub></td>
+    <td align="center"><img src="docs/images/02-display-hidpi-brightness.jpg" width="420" alt="2.5K HiDPI 与自动亮度"/><br><sub>2.5K OLED 5 格 Retina HiDPI 与原生自动调节亮度</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/03-thunderbolt-usb4.jpg" width="420" alt="雷雳 / USB4 40 Gb/s"/><br><sub>「系统信息 → 雷雳/USB4」（双口 40 Gb/s 原生识别）</sub></td>
+    <td align="center"><img src="docs/images/04-sensors-menubar.jpg" width="420" alt="MateBookSensors 菜单栏"/><br><sub>MateBookSensors.app（旋转 / 自动亮度 / 触屏 / 3 档功耗与风扇）</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/05-fingerprint-manager.jpg" width="420" alt="MateBookFingerprint 指纹管理"/><br><sub>MateBookFingerprint.app（汇顶 GXFP5130 + 32B 共享 PSK）</sub></td>
+    <td align="center"><img src="docs/images/06-touchid-prompt.jpg" width="420" alt="仿触控 ID 权限弹窗"/><br><sub>仿触控 ID 管理员权限认证弹窗（MbeGxfpAuth）</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="docs/images/07-portrait-rotation.jpg" width="320" alt="90° 竖屏旋转"/><br><sub>2.5K OLED 原生 90° 重力感应竖屏旋转</sub></td>
+  </tr>
+</table>
+</details>
 
 ## 3. 已知限制与注意事项
 

@@ -13,7 +13,7 @@
 | Item | Specification / Version |
 |---|---|
 | **Device** | Huawei MateBook E 2023 (`DRR-WXX`, SSID `1EC9:3E65`) |
-| **CPU / iGPU** | Intel Core i7-1260U (Alder Lake-U, 2P+8E) · Intel Iris Xe (`8086:46AA`, 96 EU) |
+| **CPU / RAM / iGPU** | Intel Core i7-1260U (Alder Lake-U, 2P+8E) · 16 GB 5200 MHz · Intel Iris Xe (`8086:46AA`, 96 EU) |
 | **OS & Bootloader** | macOS 26.7.1 Tahoe (`Build 25G241`) · OpenCore `1.0.8` (pure OpenCore default) · SMBIOS `MacBookPro16,2` |
 | **Core Drivers** | `WhateverXe` `0.8.7` (`Stage2-v3-AB2r46-S0ixP1`) + `AMFIAnchor` `0.1.2` · `MateBookE2023Fix` `1.8.6` · `MbeSmcSensors` `0.2.2` · `MbeHotkeys` `0.3.1` · `MbeIshSensor` `0.2.2` · `MbeIpu6Cam` `0.5.0` · `MbeGxfp5130` `0.1.1` · `OpenUSB4` `0.8.0` · `S0ixStandby` `0.10.14` · `AppleALC` `1.9.9-mbe23` + `SimpleHDA` `1.0.0` + `OhMyDSP` `0.3.3-adl` · `ForbiddenItlwm` `0.7.0-beta.4` + `BTLEAdvFixup` `0.9.13` |
 
@@ -32,6 +32,28 @@
 | **Keyboard, Trackpad & Touch** | Magnetic Keyboard (`12d1:10b8 IF2`) · OLED Touch (`IF0`) | ✅ `MateBookE2023Fix v1.8.6` + `VoodooInput` (no `VoodooI2C`): USB anti-hang, S0ix wake `HS02` restore, 1–5 finger MT2 gestures, top-row hotkeys (`F3`/Voice/`F7`/`F8`/`F11`); hybrid touch engine (iPad 1-finger inertial scroll, hold/tap-and-drag, 650 ms right-click, 2–5 finger gestures, 4-way rotation sync) |
 | **Sensors, Buttons & App** | Intel ISH (`8086:51FC`) · Side Volume/Power | ✅ `MbeIshSensor v0.2.2` (`~1.3 IRQs/s` idle): VirtualSMC native Auto-Brightness + 4-way gravity auto-rotation; `MbeHotkeys v0.3.1`: side Volume ±, short-press Power S0ix sleep / long-press shutdown dialog, `F9` Wi-Fi / `F10` Spotlight; [`tools/MateBookSensors/`](tools/MateBookSensors/) |
 | **Wi-Fi & Bluetooth** | Intel AX201 (`8086:51F0`) · BT 5.2 (`8087:0026`) | ✅ `ForbiddenItlwm` + `BTLEAdvFixup` + `IntelBluetoothFirmware` + `BlueToolFixup`: native macOS Wi-Fi menu, Classic audio & BLE mouse/keyboard working |
+
+<details>
+<summary>📸 <b>Screenshots (About This Mac / 2.5K HiDPI / Thunderbolt 4 / Sensors / Fingerprint / Portrait Rotation)</b></summary>
+<br>
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/01-about-this-mac.jpg" width="420" alt="About This Mac"/><br><sub>About This Mac (i7-1260U / Iris Xe / Tahoe 26.7.1)</sub></td>
+    <td align="center"><img src="docs/images/02-display-hidpi-brightness.jpg" width="420" alt="2.5K HiDPI & Auto-Brightness"/><br><sub>2.5K OLED 5-Tile Retina HiDPI & Native Auto-Brightness</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/03-thunderbolt-usb4.jpg" width="420" alt="Thunderbolt / USB4 40 Gb/s"/><br><sub>System Information → Thunderbolt / USB4 (40 Gb/s Dual-Port)</sub></td>
+    <td align="center"><img src="docs/images/04-sensors-menubar.jpg" width="420" alt="MateBookSensors Menu Bar"/><br><sub>MateBookSensors.app (Rotation / Auto-Brightness / Touch / 3-Mode Power)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/05-fingerprint-manager.jpg" width="420" alt="MateBookFingerprint Manager"/><br><sub>MateBookFingerprint.app (Goodix GXFP5130 + Shared 32B PSK)</sub></td>
+    <td align="center"><img src="docs/images/06-touchid-prompt.jpg" width="420" alt="Touch ID Admin Prompt"/><br><sub>Touch ID-Style Admin Authorization Prompt (MbeGxfpAuth)</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="docs/images/07-portrait-rotation.jpg" width="320" alt="90-Degree Portrait Rotation"/><br><sub>Native 90° Gravity Portrait Rotation on 2.5K OLED</sub></td>
+  </tr>
+</table>
+</details>
 
 ## 3. Known Limitations & Important Notes
 
