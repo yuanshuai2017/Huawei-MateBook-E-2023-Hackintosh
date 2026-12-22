@@ -1,0 +1,17 @@
+Intel IPU6EP Firmware Notice
+============================
+
+File:     ipu6ep_fw.bin
+Size:     466,944 bytes
+SHA-256:  60105304e5b66a5a85aac7541b31dc71740240c6dc1a144036b4b72ef2fb1ba1
+Source:   linux-firmware (intel/ipu/ipu6ep_fw.bin, pkgDate 0x20230925)
+Upstream: https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+
+This binary firmware file is Copyright (c) Intel Corporation and is
+redistributed unmodified from the official upstream `linux-firmware`
+repository under the Intel IPU firmware redistribution license
+(`LICENCE.ipu3_firmware` / `WHENCE` in `linux-firmware`).
+
+If you prefer not to use the bundled binary, you can download the exact
+upstream file directly from `linux-firmware` (`intel/ipu/ipu6ep_fw.bin`)
+and verify its SHA-256 checksum matches the value above.

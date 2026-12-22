@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.matebooke.mbeipu.camd</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Library/Application Support/MbeIpu6Cam/mbeipu_camd</string>
+        <string>--fw</string>
+        <string>/Library/Application Support/MbeIpu6Cam/ipu6ep_fw.bin</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/var/log/mbeipu_camd.log</string>
+    <key>StandardErrorPath</key>
+    <string>/var/log/mbeipu_camd.log</string>
+</dict>
+</plist>

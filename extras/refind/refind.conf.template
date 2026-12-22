@@ -1,0 +1,37 @@
+# Patched rEFInd 0.14.1 Configuration for Huawei MateBook E 2023 (DRR-WXX)
+# Fast boot + 2560x1600 16:10 OLED HiDPI crisp rEFInd-minimal-dark theme
+# Generated automatically by install_refind.sh with local GPT Partition UUIDs.
+
+# --- Fast Boot & Minimal Scanning ---
+timeout 5
+default_selection "+,macOS"
+use_nvram false
+scan_delay 0
+scanfor manual
+dont_scan_volumes "Recovery","Preboot","VM"
+use_graphics_for osx,windows
+
+# --- Native Max GOP Resolution (2560x1600 16:10 OLED HiDPI; patched binary skips slow VRAM readback) ---
+resolution max
+big_icon_size 256
+small_icon_size 96
+
+# --- Theme: rEFInd-minimal-dark (pure OLED #000000 black) ---
+hideui singleuser,hints,label,badges
+banner themes/rEFInd-minimal-dark/bg_black_1x1.png
+banner_scale noscale
+icons_dir themes/rEFInd-minimal-dark/icons_dark
+selection_big themes/rEFInd-minimal-dark/selection_big_dark.png
+selection_small themes/rEFInd-minimal-dark/selection_small_dark.png
+showtools shutdown,reboot,firmware
+
+# --- Boot Entries ---
+
+menuentry "macOS" {
+    ostype MacOS
+    graphics on
+    icon \EFI\refind\themes\rEFInd-minimal-dark\icons_dark\os_mac.png
+    volume __OC_EFI_PART_UUID__
+    loader \EFI\OC\OpenCore.efi
+}
+__WIN_MENUENTRY__

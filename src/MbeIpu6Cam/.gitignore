@@ -1,0 +1,22 @@
+# Build outputs
+dist/
+build/
+*.dSYM/
+*.o
+*.su
+*.zip
+*.raw
+*.pgm
+*.ppm
+*.png
+
+# External SDK (if cloned locally)
+MacKernelSDK/
+
+# macOS metadata
+.DS_Store
+._*
+*.swp
+*~
+__pycache__/
+*.pyc

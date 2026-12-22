@@ -1,0 +1,13 @@
+﻿Huawei MateBook E 2023 (Goodix GXFP5130) Windows 指纹 PSK 导出工具
+================================================================
+
+用途：
+1. 从 Windows 本机 C:\ProgramData\Goodix\Goodix_Cache.bin 解密导出 32 字节共享 TLS-PSK (psk_raw32.bin)，
+   使 Windows Hello 与 macOS 指纹永久共存、互不顶掉；
+2. 同步复制本机官方未压缩的 gfspi.dll 与 AlgoChicagoT.dll，用于提取 ChicagoT (0x2510) 原厂配置表与精确分辨率。
+
+使用方法（无需安装 Python）：
+1. 解压本文件夹到任意位置（如共享盘 办公\MbeGxfp_WinExport\）；
+2. 右键点击「导出Windows指纹PSK.bat」-> 选择「以管理员身份运行」；
+3. 看到绿色提示 ALL DONE! 后，同目录会生成 psk_raw32.bin、gfspi.dll、AlgoChicagoT.dll；
+4. 切回 macOS 后告知助手，即可自动导入并完成指纹录入与 sudo PAM 配置。

@@ -1,0 +1,20 @@
+# macOS metadata
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Build & editor artifacts
+build/
+*.o
+*.dSYM/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+
+# Local private files (never commit!)
+*psk*.bin
+*.secret
+*.key
+PreviousBoot
