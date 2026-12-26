@@ -15,14 +15,14 @@
 | **Device** | Huawei MateBook E 2023 (`DRR-WXX`, SSID `1EC9:3E65`) |
 | **CPU / RAM / iGPU** | Intel Core i7-1260U (Alder Lake-U, 2P+8E) · 16 GB 5200 MHz · Intel Iris Xe (`8086:46AA`, 96 EU) |
 | **OS & Bootloader** | macOS 26.7.1 Tahoe (`Build 25G241`) · OpenCore `1.0.8` (pure OpenCore default) · SMBIOS `MacBookPro16,2` |
-| **Core Drivers** | `WhateverXe` `0.8.7` (`Stage2-v3-AB2r46-S0ixP1`) + `AMFIAnchor` `0.1.2` · `MateBookE2023Fix` `1.8.6` · `MbeSmcSensors` `0.2.2` · `MbeHotkeys` `0.3.1` · `MbeIshSensor` `0.2.2` · `MbeIpu6Cam` `0.5.0` · `MbeGxfp5130` `0.1.1` · `OpenUSB4` `0.8.0` · `S0ixStandby` `0.10.14` · `AppleALC` `1.9.9-mbe23` + `SimpleHDA` `1.0.0` + `OhMyDSP` `0.3.3-adl` · `ForbiddenItlwm` `0.7.0-beta.4` + `BTLEAdvFixup` `0.9.13` |
+| **Core Drivers** | `WhateverXe` `0.8.7` (`Stage2-v3-AB2r47-S0ixP1`) + `AMFIAnchor` `0.1.2` · `MateBookE2023Fix` `1.8.6` · `MbeSmcSensors` `0.2.2` · `MbeHotkeys` `0.3.1` · `MbeIshSensor` `0.2.2` · `MbeIpu6Cam` `0.5.0` · `MbeGxfp5130` `0.1.1` · `OpenUSB4` `0.8.0` · `S0ixStandby` `0.10.14` · `AppleALC` `1.9.9-mbe23` + `SimpleHDA` `1.0.0` + `OhMyDSP` `0.3.3-adl` · `ForbiddenItlwm` `0.7.0-beta.4` + `BTLEAdvFixup` `0.9.13` |
 
 ## 2. Hardware & Implemented Features
 
 | Subsystem | Hardware | Status & Features |
 |---|---|---|
 | **CPU & Power** | Core i7-1260U / Huawei EC | ✅ `MbeSmcSensors` (pure IOKit): 3 power modes (Quiet `≤10W` / Balanced `15W` / Performance `25W` + thermal protection), real EC fan RPM / 9 temp sensors / 3-cell voltages; **`~1.94–2.17 W`** single-screen battery idle |
-| **iGPU & OLED Display** | Iris Xe (`8086:46AA`) · 12.6" `2560×1600` MIPI DSI OLED | ✅ Full Metal / OpenGL / OpenCL & H.264/HEVC decode; Dual-Link Command-Mode VESA-DSC adoption, **12-bit DCS (`0x51`) TE-synced dimming** & 0-nit sleep, `0°/90°/180°/270°` rotation, 5-tile 2.5K Retina HiDPI |
+| **iGPU & OLED Display** | Iris Xe (`8086:46AA`) · 12.6" `2560×1600` MIPI DSI OLED | ✅ Full Metal / OpenGL / OpenCL & H.264/HEVC decode (incl. Gen12 RCS↔CCS `GDRST=0x2` peer-engine reset recovery); Dual-Link Command-Mode VESA-DSC adoption, **12-bit DCS (`0x51`) TE-synced dimming** & 0-nit sleep, `0°/90°/180°/270°` rotation, 5-tile 2.5K Retina HiDPI |
 | **External Display & Audio** | Dual Type-C DP Alt Mode · ADL-P iDisp (`8086:281c`) | ✅ Independent dual-port 4K hot-plug & port swap; priority early DC9 exit (`~65 ms` ahead of `HDEF`) + `audio-codec-info` restore — stable HDMI/DP audio across cold boot, hot-plug, Clamshell, and S0ix wake |
 | **Sleep & Wake** | Intel S0ix Modern Standby (`S0i2.0`) | ✅ `S0ixStandby` + Display 13 DC9 release (`-wex-d13-sleep-wells`) + `SSDT-DEEPIDLE` / `SSDT-LIDWAKE`: **CC7 99% / PC10 99% / S0i2.0** (`113.94s` continuous residency verified), lid-close sleep, **lid-open instant wake** (`~0.8s`, zero corruption), Clamshell mode |
 | **Thunderbolt 4 / USB4** | Dual Type-C (`TDM0 8086:463E`) | ✅ **`OpenUSB4.kext` v0.8.0**: dual-port **40 Gbps PCIe tunneling**, hot-plug, pure MSI low-power mode, S0ix compatible, native System Info tree |

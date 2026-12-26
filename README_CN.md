@@ -15,14 +15,14 @@
 | **整机机型** | Huawei MateBook E 2023（`DRR-WXX`，SSID `1EC9:3E65`） |
 | **处理器 / 内存 / 核显** | Intel Core i7-1260U（Alder Lake-U，2P+8E）· 16 GB 5200 MHz · Intel Iris Xe（`8086:46AA`，96 EU） |
 | **系统与引导** | macOS 26.7.1 Tahoe（`Build 25G241`）· OpenCore `1.0.8`（默认纯 OpenCore）· SMBIOS `MacBookPro16,2` |
-| **驱动版本** | `WhateverXe` `0.8.7`（`Stage2-v3-AB2r46-S0ixP1`）+ `AMFIAnchor` `0.1.2` · `MateBookE2023Fix` `1.8.6` · `MbeSmcSensors` `0.2.2` · `MbeHotkeys` `0.3.1` · `MbeIshSensor` `0.2.2` · `MbeIpu6Cam` `0.5.0` · `MbeGxfp5130` `0.1.1` · `OpenUSB4` `0.8.0` · `S0ixStandby` `0.10.14` · `AppleALC` `1.9.9-mbe23` + `SimpleHDA` `1.0.0` + `OhMyDSP` `0.3.3-adl` · `ForbiddenItlwm` `0.7.0-beta.4` + `BTLEAdvFixup` `0.9.13` |
+| **驱动版本** | `WhateverXe` `0.8.7`（`Stage2-v3-AB2r47-S0ixP1`）+ `AMFIAnchor` `0.1.2` · `MateBookE2023Fix` `1.8.6` · `MbeSmcSensors` `0.2.2` · `MbeHotkeys` `0.3.1` · `MbeIshSensor` `0.2.2` · `MbeIpu6Cam` `0.5.0` · `MbeGxfp5130` `0.1.1` · `OpenUSB4` `0.8.0` · `S0ixStandby` `0.10.14` · `AppleALC` `1.9.9-mbe23` + `SimpleHDA` `1.0.0` + `OhMyDSP` `0.3.3-adl` · `ForbiddenItlwm` `0.7.0-beta.4` + `BTLEAdvFixup` `0.9.13` |
 
 ## 2. 硬件支持与已实现功能
 
 | 硬件模块 | 规格 | 已实现功能 |
 |---|---|---|
 | **CPU 与功耗温控** | Core i7-1260U / 华为 EC | ✅ `MbeSmcSensors`（纯 IOKit）：3 档功耗温控（静音 `≤10W` / 均衡 `15W` / 性能 `25W` + 过温保护），华为 EC 真实风扇转速 / 9 路温度 / 3 串电芯电压；电池单屏待机 **`~1.94–2.17 W`** |
-| **核显与 OLED 内屏** | Iris Xe（`8086:46AA`）· 12.6" `2560×1600` MIPI DSI OLED | ✅ Metal / OpenGL / OpenCL 加速 + H.264/HEVC 硬解；双链路 Command-Mode VESA-DSC 接管、**12-bit DCS（`0x51`）TE 同步调光**与 0-nit 息屏、`0°/90°/180°/270°` 四向旋转、2.5K 5 格 Retina HiDPI |
+| **核显与 OLED 内屏** | Iris Xe（`8086:46AA`）· 12.6" `2560×1600` MIPI DSI OLED | ✅ Metal / OpenGL / OpenCL 加速 + H.264/HEVC 硬解（含 Gen12 RCS↔CCS 共享复位域 `GDRST=0x2` 自愈）；双链路 Command-Mode VESA-DSC 接管、**12-bit DCS（`0x51`）TE 同步调光**与 0-nit 息屏、`0°/90°/180°/270°` 四向旋转、2.5K 5 格 Retina HiDPI |
 | **外接显示与音频** | 双 Type-C DP Alt Mode · ADL-P iDisp（`8086:281c`） | ✅ 双口独立 4K 热插拔与换口；`HDEF` 唤醒前约 `65 ms` 提前退出 DC9 + 恢复 `audio-codec-info`，空插热插、换口、合盖与 S0ix 睡醒全场景 HDMI/DP 音频稳定有声 |
 | **S0ix 深度睡眠** | Intel Modern Standby（`S0i2.0`） | ✅ `S0ixStandby` + Display 13 DC9 释放（`-wex-d13-sleep-wells`）+ `SSDT-DEEPIDLE` / `SSDT-LIDWAKE`：**CC7 99% / PC10 99% / S0i2.0**（单次连续驻留实测 `113.94s`），合盖即睡、**开盖无需按键直醒**（`~0.8s` 零花屏）、插电外屏原生 Clamshell 合盖模式 |
 | **雷电 4 / USB4** | 双 Type-C（`TDM0 8086:463E`） | ✅ **`OpenUSB4.kext` v0.8.0**：双口 **40 Gbps PCIe 隧道**、热插拔、纯 MSI 低功耗与 S0ix 兼容，原生点亮「系统信息 → 雷雳/USB4」 |
